@@ -205,7 +205,7 @@ exec --no-startup-id xinput set-prop "ELAN06C7:00 04F3:3193 Touchpad" "libinput 
 mouse_warping output
 
 # i3 with gaps
-gaps inner 1
+gaps inner 3
 gaps outer 1
 for_window [class="^.*"] border pixel 0
 default_border pixel 0
@@ -263,7 +263,6 @@ bindsym $mod+p focus prev
 # Back and forth between workspaces: so good!
 bindsym $mod+grave workspace back_and_forth
 
-
 # attach browser to workspace 2
 assign [class="Brave-browser"] $ws2
 assign [class="obsidian"] $ws3
@@ -275,4 +274,8 @@ exec --no-startup-id obsidian
 for_window [window_role="pop-up"] floating enable
 for_window [class="Blueman-manager"] floating enable
 for_window [class="org.gnome.Nautilus"] floating enable
+
+# multiple monitors
+exec --no-startup-id ~/.screenlayout/home.sh   # generate this using arandr
+bindsym $mod+Shift+m exec --no-startup-id ~/.screenlayout/home.sh
 
