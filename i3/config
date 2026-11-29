@@ -32,7 +32,8 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
-exec --no-startup-id nm-applet
+# disabled: polybar draws its own wifi icon; uncomment to restore the applet
+# exec --no-startup-id nm-applet
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -205,11 +206,12 @@ exec --no-startup-id xinput set-prop "ELAN06C7:00 04F3:3193 Touchpad" "libinput 
 mouse_warping output
 
 # i3 with gaps
-gaps inner 3
-gaps outer 1
+gaps inner 14
+gaps outer 2
 for_window [class="^.*"] border pixel 0
 default_border pixel 0
 default_floating_border pixel 0
+for_window [class="com.mitchellh.ghostty"] border pixel 2
 smart_gaps on
 
 # picom
@@ -235,6 +237,8 @@ exec --no-startup-id dunst
 
 # for networks
 exec --no-startup-id blueman-applet
+# polybar draws its own bluetooth icon, so hide the tray one
+exec --no-startup-id $HOME/.config/polybar/hide-blueman-tray.sh
 
 # scratchpad
 bindsym $mod+minus scratchpad show
@@ -242,9 +246,9 @@ bindsym $mod+Shift+minus move scratchpad
 
 # better colorscheme for title bars
 # class                 border      bg          text        indicator   child_border
-client.focused           #78a9ff     #78a9ff     #161616     #25be6a     #78a9ff
-client.focused_inactive  #282828     #282828     #f2f4f8     #484848     #282828
-client.unfocused         #161616     #161616     #484848     #484848     #161616
+client.focused           #565f6e     #161616     #f2f4f8     #565f6e     #565f6e
+client.focused_inactive  #262a31     #282828     #f2f4f8     #262a31     #262a31
+client.unfocused         #262a31     #282828     #484848     #262a31     #262a31
 client.urgent            #ee5396     #ee5396     #161616     #ee5396     #ee5396
 client.placeholder       #161616     #161616     #f2f4f8     #161616     #161616
 client.background        #161616
@@ -274,8 +278,12 @@ exec --no-startup-id obsidian
 for_window [window_role="pop-up"] floating enable
 for_window [class="Blueman-manager"] floating enable
 for_window [class="org.gnome.Nautilus"] floating enable
+for_window [class="gnome-calculator"] floating enable
 
 # multiple monitors
+bindsym $mod+Control+Shift+h move workspace to output left
+bindsym $mod+Control+Shift+l move workspace to output right
+bindsym $mod+Control+Shift+j move workspace to output down
+bindsym $mod+Control+Shift+k move workspace to output up
 exec --no-startup-id ~/.screenlayout/home.sh   # generate this using arandr
 bindsym $mod+Shift+m exec --no-startup-id ~/.screenlayout/home.sh
-

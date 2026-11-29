@@ -1,0 +1,36 @@
+/* Slate: matches the polybar and window borders. Square corners. */
+* {
+    base:    #16181d;
+    surface: #262a31;
+    text:    #c5c9d1;
+    muted:   #6b7280;
+    accent:  #8a9bb8;
+    edge:    #565f6e;
+
+    background-color: @base;
+    text-color:       @text;
+}
+
+window {
+    border:        2px;
+    border-color:  @edge;
+    border-radius: 0px;
+    width:         25%;
+}
+
+mainbox  { padding: 10px; spacing: 12px; }
+inputbar { background-color: @surface; padding: 8px; spacing: 8px; children: [ prompt, entry ]; }
+prompt   { background-color: inherit; text-color: @accent; }
+entry    { background-color: inherit; placeholder: "Search"; placeholder-color: @muted; }
+listview { spacing: 4px; scrollbar: false; }
+element  { padding: 6px; spacing: 8px; }
+
+element normal.normal, element alternate.normal { background-color: @base;    text-color: @text; }
+element selected.normal                          { background-color: @surface; text-color: @accent; }
+element normal.active, element alternate.active  { background-color: @base;    text-color: @accent; }
+element selected.active                          { background-color: @surface; text-color: @accent; }
+
+element-text { background-color: inherit; text-color: inherit; }
+element-icon { background-color: inherit; size: 24px; }
+
+mode-switcher { enabled: false; }

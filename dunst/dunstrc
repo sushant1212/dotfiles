@@ -53,8 +53,8 @@
 
     # Border thickness around the whole notification box
     frame_width = 2
-    # Border color — currently set to your Oxocarbon purple accent
-    frame_color = "#78a9ff"
+    # Border color — Slate, matching the window border
+    frame_color = "#565f6e"
     # Color of the separator line between stacked notifications —
     # "frame" means "reuse whatever frame_color is," rather than a
     # separate hardcoded color
@@ -128,7 +128,7 @@
 
     # Rounds the corners of the notification box — matches the picom
     # corner-radius aesthetic you set up earlier
-    corner_radius = 8
+    corner_radius = 0
 
     # Mouse click behavior on a notification popup
     mouse_left_click = close_current
@@ -144,20 +144,20 @@
 # notification priority level. Apps set their own urgency when sending
 # a notification (e.g. "battery critical" = critical, "volume changed" = low)
 [urgency_low]
-    background = "#161616"
-    foreground = "#f2f4f8"
-    frame_color = "#484848"
+    background = "#16181d"
+    foreground = "#c5c9d1"
+    frame_color = "#262a31"
     timeout = 5
 
 [urgency_normal]
-    background = "#161616"
-    foreground = "#f2f4f8"
-    frame_color = "#78a9ff"
+    background = "#16181d"
+    foreground = "#c5c9d1"
+    frame_color = "#565f6e"
     timeout = 8
 
 [urgency_critical]
-    background = "#161616"
-    foreground = "#f2f4f8"
-    frame_color = "#ee5396"
+    background = "#16181d"
+    foreground = "#c5c9d1"
+    frame_color = "#c4746e"
     timeout = 0
 
