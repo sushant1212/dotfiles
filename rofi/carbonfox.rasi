@@ -16,7 +16,7 @@
 window {
     background-color: @base;
     border:           2px;
-    border-color:     @blue;
+    border-color:     @overlay;
     border-radius:    8px;
     width:            25%;
 }
