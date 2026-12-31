@@ -28,7 +28,9 @@ exec --no-startup-id dex --autostart --environment i3
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id xss-lock --transfer-sleep-lock -- $HOME/.config/i3/lock.sh --nofork
+# build the lock-screen image ahead of time
+exec_always --no-startup-id $HOME/.config/i3/lock.sh --prepare
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
@@ -208,14 +210,17 @@ mouse_warping output
 # i3 with gaps
 gaps inner 14
 gaps outer 2
-for_window [class="^.*"] border pixel 0
-default_border pixel 0
-default_floating_border pixel 0
-for_window [class="com.mitchellh.ghostty"] border pixel 2
-smart_gaps on
+for_window [class="^.*"] border pixel 2
+default_border pixel 2
+default_floating_border pixel 2
+smart_gaps off
 
 # picom
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
+
+# wallpaper (both monitors); also redrawn by the monitor-layout keys below
+set $wallpaper feh --no-fehbg --bg-fill $HOME/Pictures/Wallpapers/a_person_on_a_cliff.jpg
+exec_always --no-startup-id $wallpaper
 
 # polybar -> fancy status bar
 # The wrapper kills any running polybar and waits for it to actually exit
@@ -285,5 +290,8 @@ bindsym $mod+Control+Shift+h move workspace to output left
 bindsym $mod+Control+Shift+l move workspace to output right
 bindsym $mod+Control+Shift+j move workspace to output down
 bindsym $mod+Control+Shift+k move workspace to output up
-exec --no-startup-id ~/.screenlayout/home.sh   # generate this using arandr
-bindsym $mod+Shift+m exec --no-startup-id ~/.screenlayout/home.sh
+# home.sh is generated using arandr
+exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper"
+# monitor layouts: external monitor on / laptop screen only; each redraws the wallpaper
+bindsym $mod+Shift+m exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper"
+bindsym $mod+Shift+n exec --no-startup-id "xrandr --output eDP --auto --primary --pos 0x0 --output DisplayPort-1 --off; $wallpaper"

@@ -12,7 +12,7 @@ chosen=$(echo -e "$options" | rofi -dmenu -i -p "Power" -theme-str 'window {widt
 
 case "$chosen" in
     "$lock")
-        i3lock -c 1e1e2e
+        ~/.config/i3/lock.sh
         ;;
     "$logout")
         i3-msg exit
