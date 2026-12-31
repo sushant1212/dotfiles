@@ -256,14 +256,25 @@ bindsym $mod+minus scratchpad show
 bindsym $mod+Shift+minus move scratchpad
 
 # helper info: in i3 think of client as an application's window
-# better colorscheme for title bars
-# class                 border      bg          text        indicator   child_border
-client.focused           #565f6e     #161616     #f2f4f8     #565f6e     #565f6e
-client.focused_inactive  #262a31     #282828     #f2f4f8     #262a31     #262a31
-client.unfocused         #262a31     #282828     #484848     #262a31     #262a31
-client.urgent            #ee5396     #ee5396     #161616     #ee5396     #ee5396
-client.placeholder       #161616     #161616     #f2f4f8     #161616     #161616
-client.background        #161616
+# Slate palette, the same colours as polybar, rofi, dunst and tmux
+set $background #16181d
+set $surface    #262a31
+set $edge       #565f6e
+set $muted      #6b7280
+set $subtext    #9aa0ac
+set $foreground #c5c9d1
+set $alert      #c4746e
+
+# window colours. child_border is the 2px border you see around every window;
+# border, bg and text style title bars (tabbed/stacked layouts, Mod+w / Mod+s);
+# indicator marks where the next window opens.
+# class                  border       bg           text         indicator    child_border
+client.focused           $edge        $surface     $foreground  $edge        $edge
+client.focused_inactive  $surface     $background  $subtext     $surface     $surface
+client.unfocused         $surface     $background  $muted       $surface     $surface
+client.urgent            $alert       $alert       $background  $alert       $alert
+client.placeholder       $background  $background  $foreground  $background  $background
+client.background        $background
 
 
 # Vim like marks:
