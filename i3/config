@@ -208,8 +208,14 @@ exec --no-startup-id xinput set-prop "ELAN06C7:00 04F3:3193 Touchpad" "libinput 
 mouse_warping output
 
 # i3 with gaps
+# inner is between windows
+# outer is an extra space that is added along the edges. So it is inner + outer along the edges
 gaps inner 14
 gaps outer 2
+
+# pixel : border without a title
+# you could change it to normal -> it would add a title bar to it
+# the for_window rule is needed because ghostty has decorations off and it would not draw any border
 for_window [class="^.*"] border pixel 2
 default_border pixel 2
 default_floating_border pixel 2
@@ -249,6 +255,7 @@ exec --no-startup-id $HOME/.config/polybar/hide-blueman-tray.sh
 bindsym $mod+minus scratchpad show
 bindsym $mod+Shift+minus move scratchpad
 
+# helper info: in i3 think of client as an application's window
 # better colorscheme for title bars
 # class                 border      bg          text        indicator   child_border
 client.focused           #565f6e     #161616     #f2f4f8     #565f6e     #565f6e
