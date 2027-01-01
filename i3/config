@@ -231,7 +231,7 @@ exec_always --no-startup-id $wallpaper
 # polybar -> fancy status bar
 # The wrapper kills any running polybar and waits for it to actually exit
 # before relaunching, so an i3 reload cannot leave a duplicate bar behind.
-exec_always --no-startup-id $HOME/.config/polybar/launch.sh main
+exec_always --no-startup-id $HOME/.config/polybar/launch.sh
 
 # screenshot:
 # Full screen screenshot, saved to ~/Pictures
@@ -248,8 +248,6 @@ exec --no-startup-id dunst
 
 # for networks
 exec --no-startup-id blueman-applet
-# polybar draws its own bluetooth icon, so hide the tray one
-exec --no-startup-id $HOME/.config/polybar/hide-blueman-tray.sh
 
 # scratchpad
 bindsym $mod+minus scratchpad show
@@ -309,7 +307,8 @@ bindsym $mod+Control+Shift+l move workspace to output right
 bindsym $mod+Control+Shift+j move workspace to output down
 bindsym $mod+Control+Shift+k move workspace to output up
 # home.sh is generated using arandr
-exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper"
-# monitor layouts: external monitor on / laptop screen only; each redraws the wallpaper
-bindsym $mod+Shift+m exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper"
-bindsym $mod+Shift+n exec --no-startup-id "xrandr --output eDP --auto --primary --pos 0x0 --output DisplayPort-1 --off; $wallpaper"
+exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper; $HOME/.config/polybar/launch.sh"
+# monitor layouts: external monitor on / laptop screen only; each redraws the
+# wallpaper and restarts polybar so every connected screen gets a bar
+bindsym $mod+Shift+m exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper; $HOME/.config/polybar/launch.sh"
+bindsym $mod+Shift+n exec --no-startup-id "xrandr --output eDP --auto --primary --pos 0x0 --output DisplayPort-1 --off; $wallpaper; $HOME/.config/polybar/launch.sh"
