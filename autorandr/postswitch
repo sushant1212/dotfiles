@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs after autorandr switches to another monitor layout.
+# Started through i3 (i3-msg exec) so they run as i3's children, not as
+# children of autorandr's short-lived process.
+
+# wallpaper: ~/.fehbg is written by feh at login and repeats the last
+# wallpaper command, so the image is only named in the i3 config
+i3-msg -q 'exec --no-startup-id ~/.fehbg'
+# one bar per connected monitor
+i3-msg -q 'exec --no-startup-id ~/.config/polybar/launch.sh'
+# lock-screen image for the new layout, so the next lock is instant
+i3-msg -q 'exec --no-startup-id ~/.config/i3/lock.sh --prepare'

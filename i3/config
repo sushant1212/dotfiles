@@ -224,8 +224,9 @@ smart_gaps off
 # picom
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
 
-# wallpaper (both monitors); also redrawn by the monitor-layout keys below
-set $wallpaper feh --no-fehbg --bg-fill $HOME/Pictures/Wallpapers/a_person_on_a_cliff.jpg
+# wallpaper (all monitors). feh also saves this command as ~/.fehbg, which
+# autorandr's postswitch hook runs to redraw it after a monitor change
+set $wallpaper feh --bg-fill $HOME/Pictures/Wallpapers/a_person_on_a_cliff.jpg
 exec_always --no-startup-id $wallpaper
 
 # polybar -> fancy status bar
@@ -288,8 +289,6 @@ bindsym $mod+p focus prev
 # Back and forth between workspaces: so good!
 bindsym $mod+grave workspace back_and_forth
 
-# attach browser to workspace 2
-assign [class="Brave-browser"] $ws2
 assign [class="obsidian"] $ws3
 
 exec --no-startup-id ghostty
@@ -307,8 +306,10 @@ bindsym $mod+Control+Shift+l move workspace to output right
 bindsym $mod+Control+Shift+j move workspace to output down
 bindsym $mod+Control+Shift+k move workspace to output up
 # home.sh is generated using arandr
-exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper; $HOME/.config/polybar/launch.sh"
-# monitor layouts: external monitor on / laptop screen only; each redraws the
-# wallpaper and restarts polybar so every connected screen gets a bar
-bindsym $mod+Shift+m exec --no-startup-id "~/.screenlayout/home.sh; $wallpaper; $HOME/.config/polybar/launch.sh"
-bindsym $mod+Shift+n exec --no-startup-id "xrandr --output eDP --auto --primary --pos 0x0 --output DisplayPort-1 --off; $wallpaper; $HOME/.config/polybar/launch.sh"
+# monitors: autorandr picks the saved layout (profile) for whatever is
+# connected, at login, on plug/unplug and after suspend; its postswitch hook
+# (~/.config/autorandr/postswitch) then redraws the wallpaper and the bars.
+# New monitor: arrange it in arandr, then "autorandr --save NAME".
+exec --no-startup-id autorandr --change
+# "fix my screens": the saved layout if one matches, otherwise extend to the right
+bindsym $mod+Shift+m exec --no-startup-id autorandr --change --default horizontal
