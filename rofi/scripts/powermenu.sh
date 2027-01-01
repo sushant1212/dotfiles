@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
+# Power menu (Mod+Shift+e). Icons are Font Awesome glyphs from the Nerd Font:
+# lock U+F023, sign-out U+F08B, moon U+F186, rotate-right U+F01E, power-off U+F011
 
-lock="󰈽 Lock"
-logout="󰍃 Logout"
-suspend="󰒲 Suspend"
-reboot="󰜉 Reboot"
-shutdown="󰐥 Shutdown"
+lock=" Lock"
+logout=" Logout"
+suspend=" Suspend"
+reboot=" Reboot"
+shutdown=" Shutdown"
 
 options="$lock\n$logout\n$suspend\n$reboot\n$shutdown"
 
