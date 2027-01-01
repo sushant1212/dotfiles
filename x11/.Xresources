@@ -1,0 +1,8 @@
+! X settings, loaded at login by Ubuntu (xrdb -merge ~/.Xresources).
+! Lines starting with ! are comments. Avoid apostrophes in comments:
+! xrdb passes this file through the C preprocessor, which warns about them.
+
+! Mouse cursor for programs that do not read the GNOME settings (polybar, i3).
+! Same theme and size as GNOME, so the cursor stays the same over the bar.
+Xcursor.theme: Adwaita
+Xcursor.size: 24
