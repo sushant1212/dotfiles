@@ -282,13 +282,15 @@ bindsym $mod+grave workspace back_and_forth
 
 assign [class="obsidian"] $ws3
 
-exec --no-startup-id ghostty
-exec --no-startup-id brave-browser
-exec --no-startup-id obsidian
+# apps at login, as one i3-msg so the commands run in this order. Each app
+# opens on the workspace it was started from (startup notification), except
+# obsidian, which the assign above sends to 3. Brave goes last so workspace 2
+# stays focused (an empty workspace is deleted when you leave it, along with
+# its tabbed layout) until Brave's window arrives.
+exec --no-startup-id i3-msg 'workspace $ws1; exec ghostty; exec obsidian; workspace $ws2; layout tabbed; exec brave-browser'
 
 for_window [window_role="pop-up"] floating enable
 for_window [class="Blueman-manager"] floating enable
-for_window [class="org.gnome.Nautilus"] floating enable
 for_window [class="gnome-calculator"] floating enable
 
 # multiple monitors
