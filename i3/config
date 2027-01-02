@@ -21,21 +21,15 @@ font pango:JetBrainsMono Nerd Font 9
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
+# dex also starts nm-applet, blueman-applet and autorandr from their
+# autostart files (dex --autostart --environment i3 --dry-run lists everything)
 exec --no-startup-id dex --autostart --environment i3
-
-# The combination of xss-lock, nm-applet and pactl is a popular choice, so
-# they are included here as an example. Modify as you see fit.
 
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
 exec --no-startup-id xss-lock --transfer-sleep-lock -- $HOME/.config/i3/lock.sh --nofork
 # build the lock-screen image ahead of time
 exec_always --no-startup-id $HOME/.config/i3/lock.sh --prepare
-
-# NetworkManager is the most popular way to manage wireless networks on Linux,
-# and nm-applet is a desktop environment-independent system tray GUI for it.
-# disabled: polybar draws its own wifi icon; uncomment to restore the applet
-# exec --no-startup-id nm-applet
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -247,9 +241,6 @@ bindsym $mod+Shift+Print exec --no-startup-id flameshot screen
 # dunst - notification manager
 exec --no-startup-id dunst
 
-# for networks
-exec --no-startup-id blueman-applet
-
 # scratchpad
 bindsym $mod+minus scratchpad show
 bindsym $mod+Shift+minus move scratchpad
@@ -305,11 +296,10 @@ bindsym $mod+Control+Shift+h move workspace to output left
 bindsym $mod+Control+Shift+l move workspace to output right
 bindsym $mod+Control+Shift+j move workspace to output down
 bindsym $mod+Control+Shift+k move workspace to output up
-# home.sh is generated using arandr
 # monitors: autorandr picks the saved layout (profile) for whatever is
-# connected, at login, on plug/unplug and after suspend; its postswitch hook
+# connected, at login (started by dex, see the top of this file), on
+# plug/unplug and after suspend; its postswitch hook
 # (~/.config/autorandr/postswitch) then redraws the wallpaper and the bars.
 # New monitor: arrange it in arandr, then "autorandr --save NAME".
-exec --no-startup-id autorandr --change
 # "fix my screens": the saved layout if one matches, otherwise extend to the right
 bindsym $mod+Shift+m exec --no-startup-id autorandr --change --default horizontal
